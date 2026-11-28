@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Diagnostics;
 using System.Drawing;
 using System.IO;
@@ -47,6 +47,17 @@ namespace VRKanojoNoVR
             var btnUninstall = new Button { Text = "Uninstall", Left = 348, Top = 44, Width = 112 };
             btnUninstall.Click += (s, e) => Run(false);
 
+            var btnGetGame = new Button { Text = "Get game (Steam)", Left = 472, Top = 44, Width = 128 };
+            btnGetGame.Click += (s, e) =>
+            {
+                try
+                {
+                    Process.Start("steam://install/" + InstallerCore.AppId);
+                    Log("Steam install page opened. The game is free; let Steam finish downloading, then press Install.");
+                }
+                catch (Exception ex) { Log("Could not open Steam: " + ex.Message); }
+            };
+
             txtLog = new TextBox
             {
                 Left = 12,
@@ -67,6 +78,7 @@ namespace VRKanojoNoVR
             Controls.Add(btnDetect);
             Controls.Add(btnInstall);
             Controls.Add(btnUninstall);
+            Controls.Add(btnGetGame);
             Controls.Add(txtLog);
 
             Shown += (s, e) =>
@@ -121,3 +133,4 @@ namespace VRKanojoNoVR
         }
     }
 }
+
